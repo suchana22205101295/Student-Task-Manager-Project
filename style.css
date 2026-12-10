@@ -1,0 +1,239 @@
+/* ---------- Base (fluid, mobile-friendly defaults) ---------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 30px 15px;
+  background-color: #eef3f7;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #222222;
+  line-height: 1.5;
+  overflow-wrap: break-word;   /* long words never push the page wider */
+}
+
+/* Flexible page width: shrinks with the screen, capped on large monitors */
+.container {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* ---------- Header ---------- */
+header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+header h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.5rem, 5vw, 2rem);   /* scales with viewport width */
+  color: #1f5f8b;
+}
+
+.description {
+  margin: 0;
+  color: #555555;
+}
+
+/* ---------- Cards ---------- */
+.add-task,
+.task-section {
+  background-color: #ffffff;
+  border: 1px solid #c9d6e0;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.2rem;
+  color: #1f5f8b;
+}
+
+/* ---------- Add task area (Flexbox) ---------- */
+.add-row {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+
+#task-input {
+  flex: 1;
+  min-width: 0;            /* lets the input shrink instead of overflowing */
+  padding: 10px 12px;
+  font-size: 1rem;
+  border: 2px solid #c9d6e0;
+  border-radius: 6px;
+  outline: none;
+}
+
+#task-input:focus {
+  border-color: #1f5f8b;
+}
+
+#add-btn {
+  flex-shrink: 0;
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: #1f5f8b;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#add-btn:hover {
+  background-color: #174a6c;
+}
+
+/* ---------- Task list ---------- */
+.list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.count {
+  font-size: 0.85rem;
+  color: #777777;
+}
+
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  background-color: #f8fafc;
+  border: 1px solid #c9d6e0;
+  border-left: 5px solid #d9822b;
+  border-radius: 6px;
+}
+
+.task:last-child {
+  margin-bottom: 0;
+}
+
+.task label {
+  flex: 1;
+  min-width: 0;
+}
+
+.task input[type="checkbox"] {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+
+.task.done {
+  border-left-color: #2e7d4f;
+}
+
+.task.done label {
+  color: #888888;
+  text-decoration: line-through;
+}
+
+/* ---------- Status badges ---------- */
+.badge {
+  flex-shrink: 0;
+  padding: 3px 12px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  border-radius: 12px;
+}
+
+.pending {
+  color: #a85a10;
+  background-color: #fdeede;
+}
+
+.completed {
+  color: #2e7d4f;
+  background-color: #e2f3e9;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #777777;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* ---------- Media query 1: tablets and small laptops ---------- */
+@media (max-width: 768px) {
+  body {
+    padding: 24px 12px;
+  }
+
+  .add-task,
+  .task-section {
+    padding: 16px;
+  }
+}
+
+/* ---------- Media query 2: mobile phones ---------- */
+@media (max-width: 480px) {
+  body {
+    padding: 16px 10px;
+  }
+
+  .description {
+    font-size: 0.95rem;
+  }
+
+  /* stack the input above the button, button spans full width */
+  .add-row {
+    flex-direction: column;
+  }
+
+  #add-btn {
+    width: 100%;
+    padding: 12px;
+  }
+
+  /* task row: text on top line, badge drops underneath if needed */
+  .task {
+    flex-wrap: wrap;
+    padding: 10px 12px;
+  }
+
+  .task label {
+    flex: 1 1 60%;
+  }
+}
+
+/* ---------- Validation warning (empty input) ---------- */
+.warning {
+  display: none;
+  margin: 10px 0 0;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #c0392b;
+}
+
+.warning.show {
+  display: block;
+}
+
+#task-input.invalid {
+  border-color: #c0392b;
+}

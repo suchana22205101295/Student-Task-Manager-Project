@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <h1>Student Task Manager</h1>
+      <p class="description">
+        A simple place to note down your coursework, see what is still
+        pending, and keep track of what you have finished.
+      </p>
+    </header>
+
+    <section class="add-task">
+      <h2>Add a New Task</h2>
+      <div class="add-row">
+        <input type="text" id="task-input" placeholder="Type your task here..." autocomplete="off">
+        <button type="button" id="add-btn">+ Add Task</button>
+      </div>
+      <p id="warning" class="warning" role="alert"></p>
+    </section>
+
+    <section class="task-section">
+      <div class="list-heading">
+        <h2>My Study Tasks</h2>
+        <span class="count" id="task-count">3 tasks</span>
+      </div>
+
+      <ul class="task-list" id="task-list">
+        <li class="task">
+          <input type="checkbox" id="t1">
+          <label for="t1">Prepare lab 2 report</label>
+          <span class="badge pending">Pending</span>
+        </li>
+        <li class="task">
+          <input type="checkbox" id="t2">
+          <label for="t2">Study for networking quiz</label>
+          <span class="badge pending">Pending</span>
+        </li>
+        <li class="task done">
+          <input type="checkbox" id="t3" checked>
+          <label for="t3">Hand in database assignment</label>
+          <span class="badge completed">Completed</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>Student Task Manager &middot; Student Project</p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
