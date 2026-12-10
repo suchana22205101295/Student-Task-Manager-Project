@@ -47,4 +47,4 @@ Tasks are kept in the browser's memory only, so they disappear when the page is 
 
 ## Contributors
 
-- **Your Name** - Student ID: your-id (design, development, documentation)
+- **Sumiya Reza Suchana** - Student ID: 0242220005101295 (design, development, documentation)
